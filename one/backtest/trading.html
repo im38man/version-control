@@ -91,6 +91,11 @@
   .deal .by{background:linear-gradient(160deg,#4f93ff,#1d4ed8)}
   .deal small{font-size:.66rem;letter-spacing:2px;font-weight:800;opacity:.9}
   .deal b{font-family:var(--mono);font-size:1.2rem}
+  .pendb{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+  .pendb .ib{height:36px;font-size:.74rem;letter-spacing:.5px}
+  .pendb #bSellLim{color:var(--sell);border-color:rgba(196,86,106,.45)}.pendb #bBuyLim{color:var(--buy);border-color:rgba(37,99,235,.45)}
+  .pendb .ib:hover{background:var(--panel2)}
+  tr.pnd td{font-style:italic;color:var(--mut)}
   .info{font-size:.76rem;color:var(--mut);display:grid;gap:4px}
   .info div{display:flex;justify-content:space-between}
   .info b{color:var(--tx);font-family:var(--mono);font-weight:600}
@@ -178,6 +183,7 @@
   .pvh b{font-size:.86rem}.pvh button{width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:var(--bg);cursor:pointer}
   .pvi{font-size:.74rem;color:var(--mut);display:grid;gap:3px;margin-bottom:10px;padding:8px 10px;background:var(--bg);border-radius:9px}
   .pvi div{display:flex;justify-content:space-between}.pvi b{font-family:var(--mono);color:var(--tx);font-weight:600}
+  .pvh2{font-size:.72rem;color:var(--mut);line-height:1.5}
   .pvf{display:grid;grid-template-columns:1fr 1fr;gap:8px}
   .pvf label{display:block;font-size:.6rem;letter-spacing:1.4px;color:var(--mut);font-weight:800;margin-bottom:3px}
   .pvf input{width:100%;height:34px;padding:0 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);outline:none;font-family:var(--mono);font-size:.78rem}
@@ -253,17 +259,14 @@
         <button class="ib" id="lPlus" aria-label="Tambah lot"><i class="fa-solid fa-plus"></i></button>
       </div>
       <div class="qlots"><button data-l="0.01">0.01</button><button data-l="0.10">0.10</button><button data-l="0.50">0.50</button><button data-l="1">1.00</button></div>
-      <div class="f2">
-        <div><label for="slp">STOP LOSS (PIP)</label><input id="slp" type="number" min="0" step="1" placeholder="Opsional" inputmode="decimal"></div>
-        <div><label for="tpp">TAKE PROFIT (PIP)</label><input id="tpp" type="number" min="0" step="1" placeholder="Opsional" inputmode="decimal"></div>
-      </div>
       <div class="deal">
         <button class="sl" id="bSell"><small>SELL</small><b id="dBid">—</b></button>
         <button class="by" id="bBuy"><small>BUY</small><b id="dAsk">—</b></button>
       </div>
+      <div class="pendb"><button class="ib" id="bSellLim" title="Sell limit: jual saat harga naik ke level di atas"><i class="fa-solid fa-hourglass-half"></i> SELL LIMIT</button><button class="ib" id="bBuyLim" title="Buy limit: beli saat harga turun ke level di bawah"><i class="fa-solid fa-hourglass-half"></i> BUY LIMIT</button></div>
       <div class="info">
         <div><span>Margin diperlukan</span><b id="iMargin">—</b></div>
-        <div><span>Risiko di SL</span><b id="iRisk">—</b></div>
+        <div><span>Risiko S/L 1:2 (12 pip)</span><b id="iRisk">—</b></div>
         <div><span>Nilai 1 pip</span><b id="iPip">—</b></div>
       </div>
       <div class="rowb"><button class="ib" id="bCloseAll"><i class="fa-solid fa-xmark"></i> Tutup semua</button><button class="ib" id="bCloseWin"><i class="fa-solid fa-arrow-trend-up"></i> Tutup profit</button></div>
@@ -310,9 +313,10 @@
       <div class="tab" id="tab-guide"><div class="guide">
         <h5>Cara memakai</h5>
         <ul>
-          <li>Tekan <b>BUY</b> (beli, untung jika harga naik) atau <b>SELL</b> (jual, untung jika harga turun). Isi S/L dan T/P dalam pip bila ingin keluar otomatis.</li>
+          <li>Tekan <b>BUY</b> (beli, untung jika harga naik) atau <b>SELL</b> (jual, untung jika harga turun). Atur S/L dan T/P dengan klik garis posisi lalu geser garisnya.</li>
           <li>Candle baru terbentuk setiap <b>15 detik</b> secara real-time dan tidak bisa dipercepat. Waktu di chart mengikuti zona waktu <b>New York (Amerika)</b>.</li>
-          <li><b>Klik garis harga</b> posisi (garis buka, S/L, atau T/P) di chart untuk membuka menu: tutup posisi, atau ubah S/L dan T/P seperti di MT5.</li>
+          <li><b>Klik garis harga</b> posisi (garis buka, S/L, atau T/P) di chart untuk membuka menu. Tekan <b>Pasang S/L &amp; T/P (1:2)</b> untuk memunculkan garis S/L dan T/P otomatis dengan rasio 1:2 dari harga buka, lalu <b>geser garisnya</b> sesuai keinginan. Posisi tanpa S/L/T/P juga bisa diatur dengan menarik garis harga bukanya ke atas atau bawah.</li>
+          <li><b>Pending order:</b> tombol <b>BUY LIMIT</b> (beli saat harga turun ke level di bawah) dan <b>SELL LIMIT</b> (jual saat harga naik ke level di atas) membuat garis putus-putus yang bisa digeser, lengkap dengan S/L dan T/P. Order terisi otomatis saat harga menyentuh levelnya dan bisa dibatalkan dari menu atau tabel Posisi.</li>
           <li>Pintasan: <kbd>B</kbd> buy · <kbd>S</kbd> sell · <kbd>+</kbd>/<kbd>-</kbd> zoom · <kbd>End</kbd> ke candle terbaru.</li>
         </ul>
         <h5>Supply &amp; Demand</h5>
@@ -359,9 +363,10 @@
 <div class="pv" id="pv" hidden role="dialog" aria-label="Kelola posisi">
   <div class="pvh"><b id="pvT"></b><button id="pvX" aria-label="Tutup"><i class="fa-solid fa-xmark"></i></button></div>
   <div class="pvi" id="pvI"></div>
-  <div class="pvf"><div><label for="pvSl">STOP LOSS</label><input id="pvSl" type="number" step="0.00001" inputmode="decimal" placeholder="—"></div><div><label for="pvTp">TAKE PROFIT</label><input id="pvTp" type="number" step="0.00001" inputmode="decimal" placeholder="—"></div></div>
-  <button class="mbtn alt" id="pvMod"><i class="fa-solid fa-pen"></i> Ubah S/L / T/P</button>
-  <button class="mbtn dng" id="pvClose"><i class="fa-solid fa-xmark"></i> Tutup posisi</button>
+  <p class="pvh2">Geser garis S/L dan T/P di chart untuk mengatur sendiri.</p>
+  <button class="mbtn alt" id="pvRR"><i class="fa-solid fa-ruler-vertical"></i> Pasang S/L &amp; T/P (1:2)</button>
+  <button class="mbtn alt" id="pvNo"><i class="fa-solid fa-eraser"></i> Hapus S/L &amp; T/P</button>
+  <button class="mbtn dng" id="pvClose"><i class="fa-solid fa-xmark"></i> <span id="pvCT">Tutup posisi</span></button>
 </div>
 <div class="toasts" id="toasts" aria-live="polite"></div>
 
@@ -542,7 +547,7 @@ function toast(msg,kind){
 }
 
 /* ================= trading ================= */
-const T={t0:0,positions:[],history:[],jr:[],ticket:100000,balance:0,deposit:0,name:'',ticks:0,quiet:false,mc:false,rowsKey:'',logPtr:0,histLog:0,lastUI:0};
+const T={t0:0,positions:[],pend:[],history:[],jr:[],ticket:100000,balance:0,deposit:0,name:'',ticks:0,quiet:false,mc:false,rowsKey:'',logPtr:0,histLog:0,lastUI:0};
 let modalOpen=false;
 const fdt=ms=>{const o=P(ms);return o.year+'.'+pad(o.month)+'.'+pad(o.day)+' '+o.hour+':'+o.minute+':'+o.second};
 const lotsV=()=>{const v=parseFloat($('#lots').value);return isFinite(v)?Math.min(5,Math.max(.01,Math.round(v*100)/100)):0.1};
@@ -556,11 +561,45 @@ function account(){
 function openOrder(type){
   const lots=lotsV(),price=type==='buy'?ask():bid,a=account(),need=lots*LOT*price/LEV;
   if(need>a.free){toast('Margin tidak cukup. Kurangi lot.','err');return}
-  const slp=parseFloat($('#slp').value),tpp=parseFloat($('#tpp').value);
-  const sl=slp>0?r5(type==='buy'?price-slp*PIP:price+slp*PIP):null,tp=tpp>0?r5(type==='buy'?price+tpp*PIP:price-tpp*PIP):null;
+  const sl=null,tp=null;
   const p={ticket:++T.ticket,type,lots,open:r5(price),sl,tp,t:simNow()};
   T.positions.push(p);addJ('trade','#'+p.ticket+' '+type.toUpperCase()+' '+lots.toFixed(2)+' lot @ '+fp(p.open));
   toast((type==='buy'?'BUY ':'SELL ')+lots.toFixed(2)+' lot @ '+fp(p.open),'ok');renderPositions(true);ui(true);dirty=true;
+}
+const RISK_PIPS=12;
+const usd=v=>(v>=0?'+':'-')+'$'+Math.abs(v).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const pnlTxt=(d,lots)=>(d>=0?'+':'')+(d/PIP).toFixed(1)+'p · '+usd(d*lots*LOT);
+function findOrder(t){
+  let o=T.positions.find(x=>x.ticket===t);if(o)return {o,pend:false};
+  o=T.pend.find(x=>x.ticket===t);return o?{o,pend:true}:null;
+}
+const isBuy=(o,pend)=>pend?o.type==='buylimit':o.type==='buy';
+function setRR(o,pend){
+  const buy=isBuy(o,pend),R=RISK_PIPS*PIP;let e=pend?o.price:o.open;
+  if(!pend&&(buy?(e-R>bid-PIP||e+2*R<bid+PIP):(e+R<ask()+PIP||e-2*R>ask()-PIP)))e=buy?bid:ask();
+  o.sl=r5(buy?e-R:e+R);o.tp=r5(buy?e+2*R:e-2*R);
+}
+function openPending(kind){
+  const buy=kind==='buylimit',lots=lotsV(),price=r5(buy?ask()-10*PIP:bid+10*PIP);
+  const o={ticket:++T.ticket,type:kind,lots,price,sl:null,tp:null,t:simNow()};setRR(o,true);
+  T.pend.push(o);view.sel=o.ticket;view.follow=true;
+  addJ('trade','#'+o.ticket+' '+(buy?'BUY LIMIT':'SELL LIMIT')+' '+lots.toFixed(2)+' lot @ '+fp(price));
+  toast((buy?'Buy limit':'Sell limit')+' dibuat. Geser garis harga, S/L, dan T/P di chart.','ok');
+  renderPositions(true);ui(true);save();dirty=true;
+}
+function cancelPending(o,why){
+  T.pend.splice(T.pend.indexOf(o),1);addJ('trade','Pending #'+o.ticket+' dibatalkan'+(why?' ('+why+')':''));
+  if(pvT===o.ticket)closePv();renderPositions(true);save();dirty=true;
+}
+function fillPending(){
+  T.pend.slice().forEach(o=>{
+    const buy=o.type==='buylimit';if(!(buy?ask()<=o.price:bid>=o.price))return;
+    const a=account(),need=o.lots*LOT*o.price/LEV;T.pend.splice(T.pend.indexOf(o),1);
+    if(need>a.free){toast('Pending #'+o.ticket+' dibatalkan: margin tidak cukup.','err');addJ('break','Pending #'+o.ticket+' batal: margin tidak cukup');renderPositions(true);save();return}
+    T.positions.push({ticket:o.ticket,type:buy?'buy':'sell',lots:o.lots,open:o.price,sl:o.sl,tp:o.tp,t:simNow()});
+    addJ('trade','Pending #'+o.ticket+' terisi: '+(buy?'BUY':'SELL')+' '+o.lots.toFixed(2)+' lot @ '+fp(o.price));
+    toast((buy?'Buy limit':'Sell limit')+' #'+o.ticket+' terisi @ '+fp(o.price),'ok');renderPositions(true);save();
+  });
 }
 function closePos(p,price,reason){
   const profit=(p.type==='buy'?price-p.open:p.open-price)*p.lots*LOT;
@@ -577,6 +616,7 @@ function closeAll(winOnly){
   ui(true);
 }
 function checkOrders(){
+  if(T.pend.length)fillPending();
   T.positions.slice().forEach(p=>{
     if(p.type==='buy'){
       if(p.sl!=null&&bid<=p.sl)closePos(p,p.sl,'S/L');else if(p.tp!=null&&bid>=p.tp)closePos(p,p.tp,'T/P');
@@ -599,16 +639,19 @@ function checkOrders(){
 /* ================= render UI ================= */
 const pl2=v=>'<span class="'+(v>=0?'pos':'neg')+'">'+(v>=0?'+':'')+v.toFixed(2)+'</span>';
 function renderPositions(force){
-  const key=T.positions.map(p=>p.ticket).join(',');
-  $('#cPos').textContent='('+T.positions.length+')';
-  $('#posEmpty').style.display=T.positions.length?'none':'block';
+  const n=T.positions.length+T.pend.length,key=T.positions.map(p=>p.ticket).join(',')+'|'+T.pend.map(p=>p.ticket).join(',');
+  $('#cPos').textContent='('+n+')';
+  $('#posEmpty').style.display=n?'none':'block';
   if(force||key!==T.rowsKey){
     T.rowsKey=key;
-    $('#posBody').innerHTML=T.positions.map(p=>'<tr data-t="'+p.ticket+'"><td>'+p.ticket+'</td><td>'+dt(p.t)+'</td><td class="t-'+p.type+'">'+p.type+'</td><td>'+p.lots.toFixed(2)+'</td><td>'+fp(p.open)+'</td><td>'+(p.sl!=null?fp(p.sl):'—')+'</td><td>'+(p.tp!=null?fp(p.tp):'—')+'</td><td class="cur"></td><td class="pl"></td><td><button data-close="'+p.ticket+'" aria-label="Tutup posisi"><i class="fa-solid fa-xmark"></i></button></td></tr>').join('');
+    const X=t=>'<td><button data-close="'+t+'" aria-label="Tutup"><i class="fa-solid fa-xmark"></i></button></td>';
+    $('#posBody').innerHTML=T.positions.map(p=>'<tr data-t="'+p.ticket+'"><td>'+p.ticket+'</td><td>'+dt(p.t)+'</td><td class="t-'+p.type+'">'+p.type+'</td><td>'+p.lots.toFixed(2)+'</td><td>'+fp(p.open)+'</td><td>'+(p.sl!=null?fp(p.sl):'—')+'</td><td>'+(p.tp!=null?fp(p.tp):'—')+'</td><td class="cur"></td><td class="pl"></td>'+X(p.ticket)+'</tr>').join('')
+      +T.pend.map(o=>'<tr class="pnd" data-t="'+o.ticket+'"><td>'+o.ticket+'</td><td>'+dt(o.t)+'</td><td class="t-'+(o.type==='buylimit'?'buy':'sell')+'">'+(o.type==='buylimit'?'buy limit':'sell limit')+'</td><td>'+o.lots.toFixed(2)+'</td><td>'+fp(o.price)+'</td><td>'+(o.sl!=null?fp(o.sl):'—')+'</td><td>'+(o.tp!=null?fp(o.tp):'—')+'</td><td class="cur"></td><td class="pl">menunggu</td>'+X(o.ticket)+'</tr>').join('');
   }
   $('#posBody').querySelectorAll('tr').forEach(tr=>{
-    const p=T.positions.find(x=>x.ticket==tr.dataset.t);if(!p)return;
-    tr.querySelector('.cur').textContent=fp(p.type==='buy'?bid:ask());tr.querySelector('.pl').innerHTML=pl2(floating(p));
+    const t=+tr.dataset.t,p=T.positions.find(x=>x.ticket===t);
+    if(p){tr.querySelector('.cur').textContent=fp(p.type==='buy'?bid:ask());tr.querySelector('.pl').innerHTML=pl2(floating(p))}
+    else{const o=T.pend.find(x=>x.ticket===t);if(o)tr.querySelector('.cur').textContent=fp(o.type==='buylimit'?ask():bid)}
   });
 }
 function histStats(){
@@ -675,8 +718,8 @@ function ui(force){
   $('#aName').textContent=T.name||'—';if(pvT)pvUpdate();$('#acN').textContent=T.name||'Akun';
   const mcOn=a.lvl!=null&&a.lvl<MC&&T.positions.length>0;$('#mcBar').hidden=!mcOn;
   if(mcOn)$('#mcTx').textContent='MARGIN CALL — level margin '+a.lvl.toFixed(0)+'% (di bawah '+MC+'%). Stop out otomatis di '+SO+'%. Tambah deposit atau tutup posisi.';
-  const l=lotsV(),slp=parseFloat($('#slp').value);
-  $('#iMargin').textContent=money(l*LOT*bid/LEV);$('#iRisk').textContent=slp>0?money(-slp*PIP*l*LOT):'—';$('#iPip').textContent=money(PIP*l*LOT);
+  const l=lotsV();
+  $('#iMargin').textContent=money(l*LOT*bid/LEV);$('#iRisk').textContent=money(-RISK_PIPS*PIP*l*LOT)+' / '+usd(2*RISK_PIPS*PIP*l*LOT);$('#iPip').textContent=money(PIP*l*LOT);
   renderPositions(false);
   const s=M.stats,act=M.zones.filter(z=>z.status==='active').length,ph=M.phase();
   $('#sPat').innerHTML='RBR '+s.pat.RBR+' · DBD '+s.pat.DBD+'<br>RBD '+s.pat.RBD+' · DBR '+s.pat.DBR;
@@ -743,6 +786,10 @@ function draw(){
   let mn=1e9,mx=-1e9;
   for(let i=first;i<=last;i++){const c=get(i);if(c.l<mn)mn=c.l;if(c.h>mx)mx=c.h}
   if(mn>mx){mn=bid-10*PIP;mx=bid+10*PIP}
+  {const inc=v=>{if(v==null)return;if(v<mn)mn=v;if(v>mx)mx=v};
+   T.pend.forEach(o=>{inc(o.price);inc(o.sl);inc(o.tp)});
+   T.positions.forEach(o=>{if(view.sel===o.ticket){inc(o.sl);inc(o.tp)}});
+   if(view.drag)inc(view.drag.price);}
   const pad=(mx-mn)*.12+3*PIP;mn-=pad;mx+=pad;
   if(view.pmin==null){view.pmin=mn;view.pmax=mx}else{view.pmin+=(mn-view.pmin)*.2;view.pmax+=(mx-view.pmax)*.2;if(Math.abs(mn-view.pmin)>PIP*.2||Math.abs(mx-view.pmax)>PIP*.2)dirty=true}
   view.plotT=plotT;view.plotB=plotB;
@@ -820,7 +867,20 @@ function draw(){
     tag(8,y,'#'+p.ticket+' '+p.type+' '+p.lots.toFixed(2),c,'#fff');
     const t=(f>=0?'+':'')+f.toFixed(2);ctx.font='600 11px JetBrains Mono,monospace';const w=ctx.measureText(t).width+14;tag(plotR-w-10,y,t,f>=0?'#2f8f6b':'#c4566a');
     const dg=view.drag&&view.drag.t===p.ticket?view.drag:null;
-    [['SL',dg&&dg.k==='sl'?dg.price:p.sl,'#c4566a'],['TP',dg&&dg.k==='tp'?dg.price:p.tp,'#2f8f6b']].forEach(a=>{if(a[1]==null)return;const yy=Y(a[1]);view.ys.push({t:p.ticket,k:a[0].toLowerCase(),y:yy});ctx.strokeStyle=a[2];ctx.lineWidth=view.sel===p.ticket?2:1;ctx.setLineDash([6,4]);ctx.beginPath();ctx.moveTo(0,yy);ctx.lineTo(plotR,yy);ctx.stroke();ctx.setLineDash([]);const ex=dg&&dg.k===a[0].toLowerCase()?(()=>{const d=p.type==='buy'?a[1]-p.open:p.open-a[1];return ' ('+(d>=0?'+':'')+(d/PIP).toFixed(1)+'p · '+(d>=0?'+':'')+(d*p.lots*LOT).toFixed(2)+')'})():'';tag(8,yy,a[0]+' '+fp(a[1])+ex,'rgba(255,253,249,.96)',a[2])});
+    [['SL',dg&&dg.k==='sl'?dg.price:p.sl,'#c4566a'],['TP',dg&&dg.k==='tp'?dg.price:p.tp,'#2f8f6b']].forEach(a=>{if(a[1]==null)return;const yy=Y(a[1]);view.ys.push({t:p.ticket,k:a[0].toLowerCase(),y:yy});ctx.strokeStyle=a[2];ctx.lineWidth=view.sel===p.ticket?2:1;ctx.setLineDash([6,4]);ctx.beginPath();ctx.moveTo(0,yy);ctx.lineTo(plotR,yy);ctx.stroke();ctx.setLineDash([]);const dd=p.type==='buy'?a[1]-p.open:p.open-a[1],ex=' ('+pnlTxt(dd,p.lots)+')';tag(8,yy,a[0]+' '+fp(a[1])+ex,'rgba(255,253,249,.96)',a[2])});
+  });
+  T.pend.forEach(o=>{
+    const dg=view.drag&&view.drag.t===o.ticket?view.drag:null,buy=o.type==='buylimit',c=buy?'#2563eb':'#c4566a';
+    const pr=dg&&dg.k==='open'?dg.price:o.price,off=dg&&dg.k==='open'?dg.price-o.price:0,y=Y(pr),sel=view.sel===o.ticket;
+    view.ys.push({t:o.ticket,k:'open',y});
+    ctx.strokeStyle=c;ctx.lineWidth=sel?2.2:1.4;ctx.setLineDash([10,5]);ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(plotR,y);ctx.stroke();ctx.setLineDash([]);
+    tag(8,y,'#'+o.ticket+' '+(buy?'buy limit ':'sell limit ')+o.lots.toFixed(2),c,'#fff');
+    {const t=fp(pr);ctx.font='600 11px JetBrains Mono,monospace';const w=ctx.measureText(t).width+14;tag(plotR-w-10,y,t,c)}
+    [['SL',dg&&dg.k==='sl'?dg.price:(o.sl!=null?o.sl+off:null),'#c4566a'],['TP',dg&&dg.k==='tp'?dg.price:(o.tp!=null?o.tp+off:null),'#2f8f6b']].forEach(a=>{
+      if(a[1]==null)return;const yy=Y(a[1]);view.ys.push({t:o.ticket,k:a[0].toLowerCase(),y:yy});
+      ctx.strokeStyle=a[2];ctx.lineWidth=sel?2:1;ctx.setLineDash([6,4]);ctx.beginPath();ctx.moveTo(0,yy);ctx.lineTo(plotR,yy);ctx.stroke();ctx.setLineDash([]);
+      const d=buy?a[1]-pr:pr-a[1];tag(8,yy,a[0]+' '+fp(a[1])+' ('+pnlTxt(d,o.lots)+')','rgba(255,253,249,.96)',a[2]);
+    });
   });
   ctx.restore();
 
@@ -846,40 +906,47 @@ function draw(){
 /* popover posisi (klik garis order) */
 let pvT=null;
 function pvUpdate(){
-  const p=T.positions.find(x=>x.ticket===pvT);if(!p){closePv();return}
-  const f=floating(p);
-  $('#pvI').innerHTML='<div><span>Harga buka</span><b>'+fp(p.open)+'</b></div><div><span>Harga kini</span><b>'+fp(p.type==='buy'?bid:ask())+'</b></div><div><span>Profit</span><b class="'+(f>=0?'pos':'neg')+'">'+(f>=0?'+':'')+f.toFixed(2)+' USD</b></div>';
+  const f=findOrder(pvT);if(!f){closePv();return}
+  const o=f.o,buy=isBuy(o,f.pend),rowx=(k,v)=>'<div><span>'+k+'</span><b>'+v+'</b></div>';
+  let h;
+  if(f.pend){const ref=buy?ask():bid;h=rowx('Harga limit',fp(o.price))+rowx('Harga kini',fp(ref))+rowx('Jarak',(Math.abs(ref-o.price)/PIP).toFixed(1)+' pip')}
+  else{const fl=floating(o);h=rowx('Harga buka',fp(o.open))+rowx('Harga kini',fp(buy?bid:ask()))+rowx('Profit','<span class="'+(fl>=0?'pos':'neg')+'">'+(fl>=0?'+':'')+fl.toFixed(2)+' USD</span>')}
+  const e=f.pend?o.price:o.open;
+  const sg=v=>buy?v-e:e-v;
+  h+=rowx('S/L',o.sl!=null?fp(o.sl)+' ('+pnlTxt(sg(o.sl),o.lots)+')':'—')+rowx('T/P',o.tp!=null?fp(o.tp)+' ('+pnlTxt(sg(o.tp),o.lots)+')':'—');
+  if(o.sl!=null&&o.tp!=null&&Math.abs(o.sl-e)>0)h+=rowx('Risk : Reward','1 : '+(Math.abs(o.tp-e)/Math.abs(o.sl-e)).toFixed(2));
+  $('#pvI').innerHTML=h;$('#pvCT').textContent=f.pend?'Batalkan order':'Tutup posisi';
 }
-function openPv(ticket,cx,cy,focus){
-  const p=T.positions.find(x=>x.ticket===ticket);if(!p)return;
+function openPv(ticket,cx,cy){
+  const f=findOrder(ticket);if(!f)return;const o=f.o;
   pvT=ticket;view.sel=ticket;const el=$('#pv');
-  $('#pvT').textContent='#'+p.ticket+' '+p.type.toUpperCase()+' '+p.lots.toFixed(2)+' lot';
-  $('#pvSl').value=p.sl!=null?fp(p.sl):'';$('#pvTp').value=p.tp!=null?fp(p.tp):'';
+  $('#pvT').textContent='#'+o.ticket+' '+(f.pend?(o.type==='buylimit'?'BUY LIMIT':'SELL LIMIT'):o.type.toUpperCase())+' '+o.lots.toFixed(2)+' lot';
   el.hidden=false;pvUpdate();const w=el.offsetWidth,h=el.offsetHeight;
   el.style.left=Math.max(8,Math.min(cx+14,innerWidth-w-8))+'px';el.style.top=Math.max(8,Math.min(cy+14,innerHeight-h-8))+'px';
-  if(focus==='sl')$('#pvSl').focus();else if(focus==='tp')$('#pvTp').focus();
   dirty=true;
 }
 function closePv(){pvT=null;view.sel=null;$('#pv').hidden=true;dirty=true}
 $('#pvX').onclick=closePv;
-$('#pvClose').onclick=()=>{const p=T.positions.find(x=>x.ticket===pvT);if(!p)return;closePos(p,p.type==='buy'?bid:ask(),'manual');closePv();ui(true);toast('Posisi #'+p.ticket+' ditutup.','ok')};
-$('#pvMod').onclick=()=>{
-  const p=T.positions.find(x=>x.ticket===pvT);if(!p)return;
-  const a=$('#pvSl').value.trim(),b=$('#pvTp').value.trim(),sl=a===''?null:parseFloat(a),tp=b===''?null:parseFloat(b);
-  if((sl!=null&&!isFinite(sl))||(tp!=null&&!isFinite(tp))){toast('Nilai S/L atau T/P tidak valid.','err');return}
-  const buy=p.type==='buy',ref=buy?bid:ask(),gap=PIP;
-  if(sl!=null&&(buy?sl>ref-gap:sl<ref+gap)){toast('S/L tidak valid: harus '+(buy?'di bawah':'di atas')+' harga kini.','err');return}
-  if(tp!=null&&(buy?tp<ref+gap:tp>ref-gap)){toast('T/P tidak valid: harus '+(buy?'di atas':'di bawah')+' harga kini.','err');return}
-  p.sl=sl!=null?r5(sl):null;p.tp=tp!=null?r5(tp):null;
-  addJ('trade','#'+p.ticket+' diubah: S/L '+(p.sl!=null?fp(p.sl):'—')+' · T/P '+(p.tp!=null?fp(p.tp):'—'));
-  renderPositions(true);save();dirty=true;toast('S/L dan T/P #'+p.ticket+' diperbarui.','ok');
+$('#pvClose').onclick=()=>{
+  const f=findOrder(pvT);if(!f)return;
+  if(f.pend){const t=f.o.ticket;cancelPending(f.o);closePv();toast('Order pending #'+t+' dibatalkan.','ok');return}
+  const p=f.o;closePos(p,p.type==='buy'?bid:ask(),'manual');closePv();ui(true);toast('Posisi #'+p.ticket+' ditutup.','ok');
+};
+$('#pvRR').onclick=()=>{
+  const f=findOrder(pvT);if(!f)return;setRR(f.o,f.pend);
+  addJ('trade','#'+f.o.ticket+' S/L & T/P 1:2 dipasang ('+fp(f.o.sl)+' / '+fp(f.o.tp)+')');
+  renderPositions(true);save();dirty=true;pvUpdate();toast('S/L dan T/P (1:2) dipasang. Geser garisnya untuk mengatur.','ok');
+};
+$('#pvNo').onclick=()=>{
+  const f=findOrder(pvT);if(!f)return;f.o.sl=null;f.o.tp=null;addJ('trade','#'+f.o.ticket+' S/L & T/P dihapus');
+  renderPositions(true);save();dirty=true;pvUpdate();
 };
 document.addEventListener('pointerdown',e=>{if(pvT!=null&&!$('#pv').contains(e.target)&&e.target!==cv)closePv()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&pvT!=null)closePv()});
 function hitLine(mx,my,touch){let best=null,bd=touch?14:8;(view.ys||[]).forEach(o=>{const d=Math.abs(o.y-my);if(d<bd){bd=d;best=o}});return mx<W-AX?best:null}
 function chartClick(e){
   const p=pos(e),h=hitLine(p[0],p[1],e.pointerType==='touch');
-  if(h)openPv(h.t,e.clientX,e.clientY,h.k==='sl'||h.k==='tp'?h.k:null);else closePv();
+  if(h)openPv(h.t,e.clientX,e.clientY);else closePv();
 }
 let down=null;
 /* interaksi chart */
@@ -887,18 +954,24 @@ let dragging=false,lastX=0;
 function pos(e){const r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]}
 let dragLine=null;
 const priceAt=y=>view.pmin+(view.plotB-y)/(view.plotB-view.plotT)*(view.pmax-view.pmin);
-function stopErr(p,k,price){
-  const buy=p.type==='buy',ref=buy?bid:ask();
-  if(k==='sl'&&(buy?price>ref-PIP:price<ref+PIP))return 'S/L harus '+(buy?'di bawah':'di atas')+' harga kini.';
-  if(k==='tp'&&(buy?price<ref+PIP:price>ref-PIP))return 'T/P harus '+(buy?'di atas':'di bawah')+' harga kini.';
+function stopErr(o,pend,k,price){
+  const buy=isBuy(o,pend),ref=pend?o.price:(buy?bid:ask());
+  if(k==='sl'&&(buy?price>ref-PIP:price<ref+PIP))return 'S/L harus '+(buy?'di bawah':'di atas')+(pend?' harga limit.':' harga kini.');
+  if(k==='tp'&&(buy?price<ref+PIP:price>ref-PIP))return 'T/P harus '+(buy?'di atas':'di bawah')+(pend?' harga limit.':' harga kini.');
   return null;
 }
 function applyDrag(){
-  const d=view.drag;if(!d)return;const p=T.positions.find(x=>x.ticket===d.t);if(!p)return;
-  const er=stopErr(p,d.k,d.price);if(er){toast(er,'err');return}
-  p[d.k]=r5(d.price);addJ('trade','#'+p.ticket+' '+d.k.toUpperCase()+' digeser ke '+fp(p[d.k]));
-  renderPositions(true);save();toast(d.k.toUpperCase()+' #'+p.ticket+' = '+fp(p[d.k]),'ok');
-  if(pvT===p.ticket){$('#pvSl').value=p.sl!=null?fp(p.sl):'';$('#pvTp').value=p.tp!=null?fp(p.tp):''}
+  const d=view.drag;if(!d)return;const f=findOrder(d.t);if(!f)return;const o=f.o;
+  if(f.pend&&d.k==='open'){
+    const buy=o.type==='buylimit';
+    if(buy?d.price>ask()-PIP:d.price<bid+PIP){toast(buy?'Buy limit harus di bawah harga kini.':'Sell limit harus di atas harga kini.','err');return}
+    const dl=d.price-o.price;o.price=r5(d.price);if(o.sl!=null)o.sl=r5(o.sl+dl);if(o.tp!=null)o.tp=r5(o.tp+dl);
+    addJ('trade','Pending #'+o.ticket+' digeser ke '+fp(o.price));renderPositions(true);save();toast('Harga limit #'+o.ticket+' = '+fp(o.price),'ok');if(pvT===o.ticket)pvUpdate();return;
+  }
+  const er=stopErr(o,f.pend,d.k,d.price);if(er){toast(er,'err');return}
+  o[d.k]=r5(d.price);addJ('trade','#'+o.ticket+' '+d.k.toUpperCase()+' digeser ke '+fp(o[d.k]));
+  renderPositions(true);save();toast(d.k.toUpperCase()+' #'+o.ticket+' = '+fp(o[d.k]),'ok');
+  if(pvT===o.ticket)pvUpdate();
 }
 cv.addEventListener('pointerdown',e=>{down={x:e.clientX,y:e.clientY};{const q=pos(e),h=e.pointerType==='touch'?null:hitLine(q[0],q[1],false);dragLine=h?{t:h.t,k:h.k,y0:e.clientY,moved:false}:null}dragging=!dragLine;lastX=e.clientX;cv.setPointerCapture(e.pointerId);const p=pos(e);view.mx=p[0];view.my=p[1];view.hover=true;dirty=true});
 cv.addEventListener('pointermove',e=>{
@@ -906,8 +979,8 @@ cv.addEventListener('pointermove',e=>{
   if(dragLine){
     if(!dragLine.moved&&Math.abs(e.clientY-dragLine.y0)>4)dragLine.moved=true;
     if(dragLine.moved){
-      const pr=r5(priceAt(p[1])),pp=T.positions.find(x=>x.ticket===dragLine.t);
-      if(pp){let k=dragLine.k;if(k==='open')k=(pp.type==='buy'?pr<pp.open:pr>pp.open)?'sl':'tp';view.drag={t:pp.ticket,k,price:pr};view.sel=pp.ticket;cv.style.cursor='ns-resize'}
+      const pr=r5(priceAt(p[1])),ff=findOrder(dragLine.t),pp=ff&&ff.o;
+      if(pp){let k=dragLine.k;if(k==='open'&&!ff.pend)k=(pp.type==='buy'?pr<pp.open:pr>pp.open)?'sl':'tp';view.drag={t:pp.ticket,k,price:pr};view.sel=pp.ticket;cv.style.cursor='ns-resize'}
     }
   }else if(!dragging){const h=hitLine(p[0],p[1],false);cv.style.cursor=h?(h.k==='open'?'pointer':'ns-resize'):'crosshair'}
   if(dragging){const dx=e.clientX-lastX;lastX=e.clientX;view.end-=dx/view.cw;view.follow=false;clampView()}
@@ -931,13 +1004,20 @@ $('#tZones').onclick=function(){view.zones=!view.zones;this.classList.toggle('on
 $('#tStrip').onclick=function(){view.strip=!view.strip;this.classList.toggle('on',view.strip);dirty=true};
 
 /* ================= kontrol ================= */
+$('#bSellLim').onclick=()=>openPending('selllimit');$('#bBuyLim').onclick=()=>openPending('buylimit');
 $('#bSell').onclick=()=>openOrder('sell');$('#bBuy').onclick=()=>openOrder('buy');
 $('#bCloseAll').onclick=()=>closeAll(false);$('#bCloseWin').onclick=()=>closeAll(true);
 $('#lMinus').onclick=()=>{$('#lots').value=Math.max(.01,lotsV()-.01).toFixed(2);ui(true)};
 $('#lPlus').onclick=()=>{$('#lots').value=Math.min(5,lotsV()+.01).toFixed(2);ui(true)};
 document.querySelectorAll('.qlots button').forEach(b=>b.onclick=()=>{$('#lots').value=(+b.dataset.l).toFixed(2);ui(true)});
-['lots','slp','tpp'].forEach(id=>$('#'+id).addEventListener('input',()=>ui(true)));
-$('#posBody').addEventListener('click',e=>{const b=e.target.closest('[data-close]');if(!b){const tr=e.target.closest('tr');if(tr)openPv(+tr.dataset.t,e.clientX,e.clientY);return}const p=T.positions.find(x=>x.ticket==b.dataset.close);if(p){closePos(p,p.type==='buy'?bid:ask(),'manual');ui(true)}});
+['lots'].forEach(id=>$('#'+id).addEventListener('input',()=>ui(true)));
+$('#posBody').addEventListener('click',e=>{
+  const b=e.target.closest('[data-close]');
+  if(!b){const tr=e.target.closest('tr');if(tr)openPv(+tr.dataset.t,e.clientX,e.clientY);return}
+  const t=+b.dataset.close,f=findOrder(t);if(!f)return;
+  if(f.pend){cancelPending(f.o);toast('Order pending #'+t+' dibatalkan.','ok')}else{closePos(f.o,f.o.type==='buy'?bid:ask(),'manual')}
+  ui(true);
+});
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));
   document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.id==='tab-'+b.dataset.t))});
@@ -952,14 +1032,14 @@ addEventListener('keydown',e=>{
 /* ================= simpan / muat (localStorage) ================= */
 function save(){
   if(!T.name)return;
-  try{localStorage.setItem(KEY,JSON.stringify({v:1,t0:T.t0,name:T.name,deposit:T.deposit,leverage:LEV,balance:T.balance,seed,ticks:T.ticks,ticket:T.ticket,positions:T.positions,history:T.history.slice(0,600),jr:T.jr.slice(0,100)}))}catch(e){}
+  try{localStorage.setItem(KEY,JSON.stringify({v:1,t0:T.t0,name:T.name,deposit:T.deposit,leverage:LEV,balance:T.balance,seed,ticks:T.ticks,ticket:T.ticket,positions:T.positions,pend:T.pend,history:T.history.slice(0,600),jr:T.jr.slice(0,100)}))}catch(e){}
 }
 setInterval(save,2500);addEventListener('pagehide',save);document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
 
 /* ================= skenario ================= */
 const tgt=t0=>Math.max(0,Math.floor((Date.now()-(t0+HISTORY*STEP))/TICK_MS));
 function start(s,t0,q){
-  seed=(s>>>0)||1;T.t0=t0;M=Market(seed,t0);live=null;T.ticks=0;T.positions=[];T.rowsKey='';
+  seed=(s>>>0)||1;T.t0=t0;M=Market(seed,t0);live=null;T.ticks=0;T.positions=[];T.pend=[];T.rowsKey='';
   bid=M.candles[M.candles.length-1].c;T.mc=false;
   T.quiet=true;while(T.ticks<q)tick();T.quiet=false;
   T.logPtr=M.log.length;T.histLog=M.log.length;
@@ -1010,7 +1090,7 @@ $('#bReset').onclick=function(){
 function loadSaved(sv){
   const t0=sv.t0||freshT0(),tg=tgt(t0);let q=Math.max(Math.min(sv.ticks||0,tg),tg-43200);
   LEV=sv.leverage||100;start(sv.seed,t0,q);
-  T.name=sv.name;T.deposit=sv.deposit;T.balance=sv.balance;T.ticket=sv.ticket||100000;T.positions=sv.positions||[];T.history=sv.history||[];T.jr=sv.jr||[];
+  T.name=sv.name;T.deposit=sv.deposit;T.balance=sv.balance;T.ticket=sv.ticket||100000;T.positions=sv.positions||[];T.pend=sv.pend||[];T.history=sv.history||[];T.jr=sv.jr||[];
   const before=T.history.length;
   while(T.ticks<tg)tick();
   renderJ();addJ('trade','Selamat datang kembali, '+T.name+'. Pasar berjalan terus selama Anda pergi.');
