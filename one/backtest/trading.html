@@ -274,7 +274,7 @@
       <div class="tg">
         <button class="ib pri" id="bTrade" title="Panel order cepat (T)"><i class="fa-solid fa-bolt"></i><span>Trade</span></button>
         <button class="ib on" id="tZones" title="Tampilkan zona supply/demand"><i class="fa-solid fa-layer-group"></i><span>Zona</span></button>
-        <button class="ib on" id="tStrip" title="Tampilkan strip struktur R-B-D"><i class="fa-solid fa-bars-staggered"></i><span>R-B-D</span></button>
+        <button class="ib" id="tMs" title="Struktur pasar: HH/HL/LH/LL + BOS/CHoCH"><i class="fa-solid fa-chart-line"></i><span>Struktur</span></button>
         <button class="ib" id="zOut" title="Perkecil"><i class="fa-solid fa-magnifying-glass-minus"></i></button>
         <button class="ib" id="zIn" title="Perbesar"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
       </div>
@@ -570,7 +570,7 @@ function Market(seed,T0){
 /* ================= status global ================= */
 let LEV=100,curR='chart',M,live=null,bid=0,acc=0,lastT=0,dirty=true,seed=0;
 const ask=()=>bid+SPREAD;
-const view={cw:11,end:0,follow:true,pmin:null,pmax:null,mx:-1,my:-1,hover:false,zones:true,strip:true};
+const view={cw:11,end:0,follow:true,pmin:null,pmax:null,mx:-1,my:-1,hover:false,zones:true,strip:false,ms:false};try{view.ms=localStorage.getItem('ms')==='1'}catch(e){}
 
 /* ================= toast ================= */
 function toast(msg,kind){
@@ -810,7 +810,7 @@ function loop(ts){
 
 /* ================= chart ================= */
 const cv=$('#cv'),ctx=cv.getContext('2d');
-let W=0,H=0;const AX=68,STRIP=18,AXB=24,TOP=10;
+let W=0,H=0;const AX=68,STRIP=0,AXB=24,TOP=10;
 function resize(){
   const r=cv.parentElement.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2);
   W=Math.max(220,Math.floor(r.width));H=Math.max(200,Math.floor(r.height));
@@ -822,6 +822,29 @@ function rr(x,y,w,h,r){ctx.beginPath();if(ctx.roundRect)ctx.roundRect(x,y,w,h,r)
 function tag(x,y,text,bg,fg){
   ctx.font='600 11px JetBrains Mono,monospace';const w=ctx.measureText(text).width+14;
   ctx.fillStyle=bg;rr(x,y-9,w,18,4);ctx.fill();ctx.fillStyle=fg||'#fff';ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText(text,x+7,y+.5);return w;
+}
+/* ===== Struktur pasar: HH/HL/LH/LL + BOS/CHoCH (hanya candle yang sudah close) ===== */
+const SWK=5;let MS={n:-1,m:null,piv:[],brk:[]};
+function calcStruct(){
+  const C=M.candles,n=C.length;if(MS.n===n&&MS.m===M)return MS;
+  const piv=[],brk=[];let trend=0,sh=null,sl=null,lH=null,lL=null;
+  for(let i=0;i<n;i++){
+    const p=i-SWK;
+    if(p>=SWK){
+      let isH=true,isL=true;
+      for(let j=p-SWK;j<=p+SWK&&(isH||isL);j++){
+        if(j===p)continue;
+        if(j<p){if(C[j].h>=C[p].h)isH=false;if(C[j].l<=C[p].l)isL=false}
+        else{if(C[j].h>C[p].h)isH=false;if(C[j].l<C[p].l)isL=false}
+      }
+      if(isH){const v=C[p].h;piv.push({i:p,type:'H',price:v,lab:lH==null?'':(v>lH?'HH':'LH')});lH=v;sh={i:p,price:v}}
+      if(isL){const v=C[p].l;piv.push({i:p,type:'L',price:v,lab:lL==null?'':(v>lL?'HL':'LL')});lL=v;sl={i:p,price:v}}
+    }
+    const cl=C[i].c;
+    if(sh&&cl>sh.price){brk.push({from:sh.i,to:i,price:sh.price,dir:1,kind:trend===-1?'CHoCH':'BOS'});trend=1;sh=null}
+    else if(sl&&cl<sl.price){brk.push({from:sl.i,to:i,price:sl.price,dir:-1,kind:trend===1?'CHoCH':'BOS'});trend=-1;sl=null}
+  }
+  MS={n,m:M,piv,brk};return MS;
 }
 function draw(){
   const n=M.candles.length,total=n+(live?1:0),plotR=W-AX,plotT=TOP,plotB=H-AXB-STRIP-4,cw=view.cw;
@@ -882,6 +905,23 @@ function draw(){
     const yo=Y(c.o),yc=Y(c.c),top=Math.min(yo,yc),h=Math.max(1,Math.abs(yo-yc));
     ctx.fillRect(Math.round(x-bw/2),Math.round(top),bw,Math.round(h));
     if(live1){ctx.strokeStyle='rgba(27,36,55,.6)';ctx.strokeRect(Math.round(x-bw/2)-.5,Math.round(top)-.5,bw+1,Math.round(h)+1)}
+  }
+  /* struktur pasar */
+  if(view.ms&&n>SWK*2){
+    const S=calcStruct();ctx.save();ctx.font='800 9.5px Manrope,sans-serif';
+    S.brk.forEach(b=>{
+      const x1=xOf(b.from),x2=xOf(b.to);if(x2<0||x1>plotR)return;
+      const y=Y(b.price),ch=b.kind==='CHoCH',col=ch?'217,119,6':(b.dir>0?'47,143,107':'196,86,106');
+      ctx.strokeStyle='rgb('+col+')';ctx.lineWidth=1.2;ctx.setLineDash(ch?[2,3]:[6,4]);ctx.beginPath();ctx.moveTo(x1,y);ctx.lineTo(x2,y);ctx.stroke();ctx.setLineDash([]);
+      ctx.fillStyle='rgb('+col+')';ctx.textAlign='center';ctx.textBaseline=b.dir>0?'bottom':'top';
+      ctx.fillText(b.kind,(Math.max(x1,0)+Math.min(x2,plotR))/2,y+(b.dir>0?-2:2));
+    });
+    if(cw>=3)S.piv.forEach(q=>{
+      if(!q.lab)return;const x=xOf(q.i);if(x<0||x>plotR)return;
+      const up=q.type==='H';ctx.fillStyle=(q.lab==='HH'||q.lab==='HL')?'#2f8f6b':'#c4566a';
+      ctx.textAlign='center';ctx.textBaseline=up?'bottom':'top';ctx.fillText(q.lab,x,up?Y(q.price)-4:Y(q.price)+4);
+    });
+    ctx.restore();
   }
   /* label pola di base */
   if(view.zones&&cw>=6){
@@ -1050,7 +1090,8 @@ function clampView(){const n=M.candles.length+1,vis=(W-AX)/view.cw;view.end=Math
 $('#zIn').onclick=()=>zoom(1.2);$('#zOut').onclick=()=>zoom(1/1.2);
 $('#bLatest').onclick=()=>{view.follow=true;dirty=true};
 $('#tZones').onclick=function(){view.zones=!view.zones;this.classList.toggle('on',view.zones);dirty=true};
-$('#tStrip').onclick=function(){view.strip=!view.strip;this.classList.toggle('on',view.strip);dirty=true};
+$('#tMs').classList.toggle('on',view.ms);
+$('#tMs').onclick=function(){view.ms=!view.ms;this.classList.toggle('on',view.ms);try{localStorage.setItem('ms',view.ms?'1':'0')}catch(e){}dirty=true};
 
 /* ================= kontrol ================= */
 $('#bSellLim').onclick=()=>openPending('selllimit');$('#bBuyLim').onclick=()=>openPending('buylimit');
