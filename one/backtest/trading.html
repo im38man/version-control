@@ -235,7 +235,7 @@
   @media(max-width:700px){
     .top{padding:8px 12px;gap:8px 12px}
     .brand{order:1}.ctl{order:2;margin-left:auto;flex-wrap:nowrap}.quote{order:3}.tm{order:4;margin-left:auto}
-    .sym{display:none}.ctl a.ib span{display:none}.mini{display:none}.hint{display:none}
+    .sym{display:none}.ctl a.ib span{display:none}.mini{order:3;flex:1 1 100%;justify-content:space-between;gap:8px;font-size:.72rem}.mini b{margin-left:3px}.hint{display:none}
     .q{min-width:78px;padding:4px 8px}.q b{font-size:.9rem}
     .snav a{padding:11px 13px}.page{padding:16px 12px 36px}
     .card .dep{flex-direction:column}.card .dep .mbtn{height:44px}
@@ -282,7 +282,7 @@
     <div class="cwrap">
       <canvas id="cv"></canvas>
       <button class="ib pri latest" id="bLatest"><i class="fa-solid fa-angles-right"></i><span>Terbaru</span></button>
-      <div class="hint"><i class="fa-regular fa-hand-pointer"></i> Geser untuk menggulir · roda mouse untuk zoom</div>
+      <div class="hint"><i class="fa-regular fa-hand-pointer"></i> Geser untuk menggulir · tahan & geser garis SL/TP untuk mengubah</div>
     <aside class="drawer" id="drawer" aria-label="Order cepat">
       <div class="dh"><b><i class="fa-solid fa-bolt"></i> Order cepat</b><button class="ib" id="dX" aria-label="Tutup panel"><i class="fa-solid fa-xmark"></i></button></div>
       <div class="pn" style="border-bottom:none">
@@ -650,8 +650,7 @@ function closeAll(winOnly){
   if(!n)toast(winOnly?'Tidak ada posisi yang sedang profit.':'Tidak ada posisi terbuka.','info');
   ui(true);
 }
-function checkOrders(){
-  if(T.pend.length)fillPending();
+function sltpCheck(){
   T.positions.slice().forEach(p=>{
     if(p.type==='buy'){
       if(p.sl!=null&&bid<=p.sl)closePos(p,p.sl,'S/L');else if(p.tp!=null&&bid>=p.tp)closePos(p,p.tp,'T/P');
@@ -660,6 +659,10 @@ function checkOrders(){
       if(p.sl!=null&&a>=p.sl)closePos(p,p.sl,'S/L');else if(p.tp!=null&&a<=p.tp)closePos(p,p.tp,'T/P');
     }
   });
+}
+function checkOrders(){
+  if(T.pend.length)fillPending();
+  sltpCheck();
   let a=account();
   if(T.positions.length&&a.lvl!=null){
     if(a.lvl<MC){if(!T.mc){T.mc=true;toast('MARGIN CALL! Level margin '+a.lvl.toFixed(0)+'%. Tambah deposit atau tutup posisi.','err');addJ('break','Margin call: level '+a.lvl.toFixed(0)+'%')}}else T.mc=false;
@@ -828,7 +831,7 @@ function draw(){
    T.positions.forEach(o=>{if(view.sel===o.ticket){inc(o.sl);inc(o.tp)}});
    if(view.drag)inc(view.drag.price);}
   const pad=(mx-mn)*.12+3*PIP;mn-=pad;mx+=pad;
-  if(view.pmin==null){view.pmin=mn;view.pmax=mx}else{view.pmin+=(mn-view.pmin)*.2;view.pmax+=(mx-view.pmax)*.2;if(Math.abs(mn-view.pmin)>PIP*.2||Math.abs(mx-view.pmax)>PIP*.2)dirty=true}
+  if(view.frozen){view.pmin=view.frozen[0];view.pmax=view.frozen[1]}else if(view.pmin==null){view.pmin=mn;view.pmax=mx}else{view.pmin+=(mn-view.pmin)*.2;view.pmax+=(mx-view.pmax)*.2;if(Math.abs(mn-view.pmin)>PIP*.2||Math.abs(mx-view.pmax)>PIP*.2)dirty=true}
   view.plotT=plotT;view.plotB=plotB;
   const pmin=view.pmin,pmax=view.pmax,Y=p=>plotB-(p-pmin)/(pmax-pmin)*(plotB-plotT);
   const P=y=>pmin+(plotB-y)/(plotB-plotT)*(pmax-pmin);
@@ -980,7 +983,7 @@ $('#pvNo').onclick=()=>{
 };
 document.addEventListener('pointerdown',e=>{if(pvT!=null&&!$('#pv').contains(e.target)&&e.target!==cv)closePv()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&pvT!=null)closePv()});
-function hitLine(mx,my,touch){let best=null,bd=touch?14:8;(view.ys||[]).forEach(o=>{const d=Math.abs(o.y-my);if(d<bd){bd=d;best=o}});return mx<W-AX?best:null}
+function hitLine(mx,my,touch){let best=null,bd=touch?24:8;(view.ys||[]).forEach(o=>{const d=Math.abs(o.y-my);if(d<bd){bd=d;best=o}});return mx<W-AX?best:null}
 function chartClick(e){
   const p=pos(e),h=hitLine(p[0],p[1],e.pointerType==='touch');
   if(h)openPv(h.t,e.clientX,e.clientY);else closePv();
@@ -1010,20 +1013,24 @@ function applyDrag(){
   renderPositions(true);save();toast(d.k.toUpperCase()+' #'+o.ticket+' = '+fp(o[d.k]),'ok');
   if(pvT===o.ticket)pvUpdate();
 }
-cv.addEventListener('pointerdown',e=>{down={x:e.clientX,y:e.clientY};{const q=pos(e),h=e.pointerType==='touch'?null:hitLine(q[0],q[1],false);dragLine=h?{t:h.t,k:h.k,y0:e.clientY,moved:false}:null}dragging=!dragLine;lastX=e.clientX;cv.setPointerCapture(e.pointerId);const p=pos(e);view.mx=p[0];view.my=p[1];view.hover=true;dirty=true});
+cv.addEventListener('pointerdown',e=>{down={x:e.clientX,y:e.clientY};{const q=pos(e),tc=e.pointerType==='touch',h=hitLine(q[0],q[1],tc);dragLine=h?{t:h.t,k:h.k,y0:e.clientY,x0:e.clientX,dy:h.y-q[1],touch:tc,moved:false}:null;if(dragLine&&tc)view.frozen=[view.pmin,view.pmax]}dragging=!dragLine;lastX=e.clientX;cv.setPointerCapture(e.pointerId);const p=pos(e);view.mx=p[0];view.my=p[1];view.hover=true;dirty=true});
 cv.addEventListener('pointermove',e=>{
   const p=pos(e);view.mx=p[0];view.my=p[1];view.hover=true;
   if(dragLine){
-    if(!dragLine.moved&&Math.abs(e.clientY-dragLine.y0)>4)dragLine.moved=true;
-    if(dragLine.moved){
-      const pr=r5(priceAt(p[1])),ff=findOrder(dragLine.t),pp=ff&&ff.o;
+    if(!dragLine.moved){
+      const ay=Math.abs(e.clientY-dragLine.y0),ax=Math.abs(e.clientX-dragLine.x0);
+      if(dragLine.touch&&ax>8&&ax>ay){dragLine=null;view.frozen=null;dragging=true;lastX=e.clientX}
+      else if(ay>(dragLine.touch?6:4)){dragLine.moved=true;view.frozen=[view.pmin,view.pmax]}
+    }
+    if(dragLine&&dragLine.moved){
+      const pr=r5(priceAt(p[1]+(dragLine.dy||0))),ff=findOrder(dragLine.t),pp=ff&&ff.o;
       if(pp){let k=dragLine.k;if(k==='open'&&!ff.pend)k=(pp.type==='buy'?pr<pp.open:pr>pp.open)?'sl':'tp';view.drag={t:pp.ticket,k,price:pr};view.sel=pp.ticket;cv.style.cursor='ns-resize'}
     }
   }else if(!dragging){const h=hitLine(p[0],p[1],false);cv.style.cursor=h?(h.k==='open'?'pointer':'ns-resize'):'crosshair'}
   if(dragging){const dx=e.clientX-lastX;lastX=e.clientX;view.end-=dx/view.cw;view.follow=false;clampView()}
   dirty=true;updateOhlc();
 });
-const endDrag=e=>{if(dragLine){if(dragLine.moved&&e.type==='pointerup')applyDrag();const was=dragLine.moved;dragLine=null;view.drag=null;dirty=true;if(was){down=null;dragging=false;return}}
+const endDrag=e=>{view.frozen=null;if(dragLine){if(dragLine.moved&&e.type==='pointerup')applyDrag();const was=dragLine.moved;dragLine=null;view.drag=null;dirty=true;if(was){down=null;dragging=false;return}}
   if(down&&e.type==='pointerup'&&Math.hypot(e.clientX-down.x,e.clientY-down.y)<5)chartClick(e);down=null;dragging=false;if(e.pointerType==='touch'){view.hover=false;dirty=true}};
 cv.addEventListener('pointerup',endDrag);cv.addEventListener('pointercancel',endDrag);
 cv.addEventListener('pointerleave',()=>{view.hover=false;dirty=true;updateOhlc()});
