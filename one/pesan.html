@@ -18,11 +18,12 @@
   ::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#d4b05a,#b8923c);border-radius:99px;border:2px solid var(--bg)}
   @supports not selector(::-webkit-scrollbar){*{scrollbar-width:thin;scrollbar-color:#b8923c transparent}}
 
-  /* navbar (sama dengan beranda, responsif) */
-  nav{position:relative;z-index:60;flex:none;background:#000;color:#fff;border-bottom:1px solid rgba(255,255,255,.08)}
+  /* navbar (sama dengan beranda) */
+  nav{position:fixed;top:0;left:0;right:0;z-index:50;background:#000;color:#fff;border-bottom:1px solid rgba(255,255,255,.08);transition:box-shadow .3s}
+  nav.scrolled{box-shadow:0 12px 30px -14px rgba(0,0,0,.7)}
   .nav-in{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:13px 6vw;max-width:1500px;margin:0 auto}
   .logo{display:flex;align-items:center;gap:12px;color:#fff}
-  .logo-mark{width:38px;height:38px;flex:none;border-radius:10px;display:grid;place-items:center;background:linear-gradient(145deg,#dcb961,#9a7628);color:#000}
+  .logo-mark{width:38px;height:38px;flex:none;border-radius:10px;display:grid;place-items:center;background:linear-gradient(145deg,#dcb961,#9a7628);color:#000;font-size:1rem}
   .logo-text{display:flex;flex-direction:column;font-family:'Playfair Display',serif;font-weight:700;font-size:1.1rem;line-height:1.1}
   .logo-text small{font-family:'Manrope',sans-serif;font-weight:600;font-size:.56rem;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.6);margin-top:4px}
   .nav-links{display:flex;gap:4px;list-style:none;font-size:.9rem;font-weight:500}
@@ -31,16 +32,28 @@
   .nav-links a:hover,.nav-links a.active{color:#fff}
   .nav-links a:hover::after,.nav-links a.active::after{transform:scaleX(1)}
   .nav-right{display:flex;align-items:center;gap:12px}
-  .nav-msg{display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border-radius:99px;background:#fff;color:#000;font-size:.85rem;font-weight:600}
-  .nav-msg i{color:var(--gold)}
+  .nav-cta{display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border:1px solid rgba(255,255,255,.35);border-radius:99px;font-size:.85rem;font-weight:600;color:#fff;transition:all .25s}
+  .nav-cta:hover{background:#fff;color:#000;border-color:#fff}
   .burger{display:none;width:42px;height:42px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;font-size:1.05rem;cursor:pointer}
-  .mobile-menu{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;background:#000;max-height:0;overflow:hidden;transition:max-height .4s ease;box-shadow:0 20px 30px -10px rgba(0,0,0,.5)}
+  .mobile-menu{display:none;flex-direction:column;background:#000;max-height:0;overflow:hidden;transition:max-height .4s ease}
   .mobile-menu a{padding:14px 6vw;color:rgba(255,255,255,.85);border-top:1px solid rgba(255,255,255,.07);font-weight:500}
-  .mobile-menu a:hover,.mobile-menu a.active{color:#fff;background:rgba(255,255,255,.05)}
-  .mobile-menu a.active i{color:var(--gold)}
-  .mobile-menu.open{max-height:480px}
-  @media(max-width:960px){.nav-links,.nav-msg{display:none}.burger{display:block}.mobile-menu{display:flex}}
+  .mobile-menu a:hover{color:#fff;background:rgba(255,255,255,.05)}
+  .mobile-menu.open{max-height:520px}
+  @media(max-width:960px){.nav-links,.nav-cta{display:none}.burger{display:block}.mobile-menu{display:flex}}
   @media(max-width:420px){.logo-text small{display:none}}
+  /* navbar: pesan */
+  .nav-msg{display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border-radius:99px;background:#fff;color:#000;font-size:.85rem;font-weight:600;transition:transform .25s,box-shadow .25s,background .25s}
+  .nav-msg i{color:var(--gold)}
+  .nav-msg:hover{transform:translateY(-2px);background:#f1e6c8;box-shadow:0 10px 22px -10px rgba(184,146,60,.7)}
+  .m-msg{display:flex;align-items:center;gap:10px;padding:14px 6vw;color:#fff;border-top:1px solid rgba(255,255,255,.07);font-weight:500}
+  .m-msg i{color:var(--gold)}
+  .m-msg:hover{background:rgba(255,255,255,.05)}
+  @media(max-width:960px){.nav-msg{display:none}}
+  .nav-cta{cursor:pointer;font-family:inherit}
+  .m-login{display:flex;align-items:center;gap:10px;margin:14px 6vw 18px;padding:13px 20px;border-radius:99px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;font:600 .92rem 'Manrope',sans-serif;cursor:pointer;justify-content:center}
+  .m-login:hover{background:#fff;color:#000}
+  nav{position:relative;z-index:60;flex:none}.mobile-menu{position:absolute;left:0;right:0;top:100%}.mobile-menu a.active{color:#fff;background:rgba(255,255,255,.05)}.mobile-menu.open{max-height:560px}
+
 
   .demo{flex:none;background:var(--gold-soft);color:#6f5519;font-size:.78rem;padding:8px 6vw;text-align:center;border-bottom:1px solid var(--line)}
   .demo i{margin-right:6px}
@@ -79,6 +92,8 @@
   .msg{max-width:min(78%,560px);padding:11px 15px;border-radius:18px;font-size:.92rem;line-height:1.6;animation:in .3s ease both;overflow-wrap:anywhere}
   @keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
   .msg.them{align-self:flex-start;background:#fff;border:1px solid var(--line);border-bottom-left-radius:5px}
+  .msg .lnk{color:var(--gold);font-weight:700;text-decoration:underline;text-underline-offset:2px}
+  .msg.me .lnk{color:#e3c377}
   .msg.me{align-self:flex-end;background:#000;color:#fff;border-bottom-right-radius:5px}
   .msg time{display:block;font-size:.66rem;opacity:.6;margin-top:3px;text-align:right}
   .msg .note{display:block;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);font-size:.72rem;color:var(--muted)}
@@ -138,7 +153,8 @@
       <li><a href="index.html#/kontak">Kontak</a></li>
     </ul>
     <div class="nav-right">
-      <a href="pesan.html" class="nav-msg"><i class="fa-regular fa-comments"></i>Pesan</a>
+      <a href="index.html#/login" class="nav-cta"><i class="fa-regular fa-user"></i> Login</a>
+      <a href="pesan.html" class="nav-msg" aria-label="Pesan"><i class="fa-regular fa-comments"></i><span>Pesan</span></a>
       <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
     </div>
   </div>
@@ -148,7 +164,8 @@
     <a href="index.html#/tentang">Tentang Saya</a>
     <a href="blog.html">Blog</a>
     <a href="index.html#/kontak">Kontak</a>
-    <a href="pesan.html" class="active"><i class="fa-regular fa-comments"></i> Pesan</a>
+    <a href="pesan.html" class="m-msg active"><i class="fa-regular fa-comments"></i> Pesan</a>
+    <a href="index.html#/login" class="m-login"><i class="fa-regular fa-user"></i> Login / Daftar</a>
   </div>
 </nav>
 <div class="demo"><i class="fa-solid fa-circle-info"></i>Percakapan lain hanya contoh tampilan. Tanya Cepat membalas otomatis dengan informasi edukasi umum, bukan saran investasi.</div>
@@ -169,9 +186,6 @@
     <div class="quick" id="quick">
       <div class="q-head"><span><i class="fa-solid fa-bolt"></i> Tanya cepat</span>
         <div class="q-tabs" id="qTabs">
-          <button data-c="trading" class="active"><i class="fa-solid fa-chart-line"></i>Trading</button>
-          <button data-c="investasi"><i class="fa-solid fa-gem"></i>Investasi</button>
-          <button data-c="bisnis"><i class="fa-solid fa-rocket"></i>Bisnis</button>
         </div>
       </div>
       <div class="q-chips" id="qChips"></div>
@@ -183,44 +197,24 @@
   </section>
 </div>
 
+<script src="keyword.js"></script>
 <script>
-/* ===== Tanya Cepat: kata kunci & jawaban (edukasi umum) ===== */
-const NOTE='Informasi edukasi umum, bukan saran investasi atau ajakan transaksi. Trading dan investasi berisiko rugi.';
-const QA={
-  trading:[
-    {q:'Apa itu stop loss?',k:['stop loss','sl','batas rugi','cut loss'],a:'Stop loss adalah order otomatis yang menutup posisi saat harga menyentuh batas kerugian yang sudah kamu tentukan.\n• Tentukan sebelum masuk posisi, bukan saat sudah rugi.\n• Letakkan berdasarkan struktur harga (support/resistance), bukan sekadar angka nyaman.\n• Pilih ukuran posisi agar rugi per transaksi kecil terhadap total modal.'},
-    {q:'Apa itu risk reward?',k:['risk reward','rr','risk/reward','rasio'],a:'Risk reward membandingkan potensi rugi dengan potensi untung dalam satu transaksi. Contoh 1:2 berarti risiko 1 untuk target untung 2.\n• Dengan rasio 1:2, kamu tidak perlu menang di semua transaksi agar hasil bersih positif.\n• Tetap perhitungkan biaya transaksi dan slippage.'},
-    {q:'Cara mulai trading',k:['mulai trading','pemula','belajar trading','trading pemula'],a:'Langkah awal yang umum:\n1. Pelajari dasar pasar dan istilah (lot, leverage, spread).\n2. Latihan di akun demo sampai punya rencana yang konsisten.\n3. Tulis trading plan: instrumen, jam, entry, stop loss, target.\n4. Mulai dengan modal yang siap kamu rugikan.\n5. Catat semua transaksi di jurnal dan evaluasi rutin.'},
-    {q:'Teknikal vs fundamental',k:['teknikal','fundamental','analisis'],a:'Analisis teknikal membaca pergerakan harga dan pola (chart, indikator) untuk menentukan waktu masuk dan keluar. Analisis fundamental menilai nilai wajar lewat data ekonomi, laporan keuangan, dan berita.\nBanyak trader menggabungkan keduanya: fundamental untuk arah besar, teknikal untuk timing.'},
-    {q:'Apa itu money management?',k:['money management','manajemen risiko','manajemen modal','risiko'],a:'Money management adalah aturan mengatur modal dan risiko agar bisa bertahan lama di pasar.\n• Batasi risiko per transaksi (banyak trader memakai sekitar 1–2% modal sebagai pedoman).\n• Batasi kerugian harian atau mingguan.\n• Jangan menambah ukuran posisi karena emosi.'}
-  ],
-  investasi:[
-    {q:'Apa itu diversifikasi?',k:['diversifikasi','sebar','portofolio'],a:'Diversifikasi adalah menyebar dana ke beberapa instrumen atau sektor agar risiko tidak menumpuk di satu tempat.\n• Contoh: kombinasi saham, obligasi, reksa dana, emas, dan dana darurat.\n• Menyebar tidak menghilangkan risiko, tetapi mengurangi dampak satu aset yang jatuh.'},
-    {q:'DCA itu apa?',k:['dca','dollar cost','cicil','rutin'],a:'Dollar Cost Averaging (DCA) adalah berinvestasi dalam nominal tetap secara rutin (mis. tiap bulan), tanpa mencoba menebak waktu terbaik.\n• Harga beli rata-rata menjadi lebih halus saat pasar naik-turun.\n• Cocok untuk membangun kebiasaan jangka panjang.'},
-    {q:'Saham vs reksa dana',k:['saham','reksa dana','reksadana','obligasi'],a:'Saham adalah kepemilikan sebagian perusahaan, kamu memilih sendiri emitennya. Reksa dana mengumpulkan dana banyak investor yang dikelola manajer investasi dan sudah terdiversifikasi.\n• Saham: kontrol lebih besar, perlu riset lebih banyak, fluktuasi lebih tajam.\n• Reksa dana: lebih praktis untuk pemula, ada biaya pengelolaan.'},
-    {q:'Apa itu compounding?',k:['compounding','bunga majemuk','majemuk'],a:'Compounding (bunga majemuk) adalah keuntungan yang ikut menghasilkan keuntungan baru. Efeknya terasa besar jika waktu panjang.\n• Mulai lebih awal sering lebih penting daripada nominal besar.\n• Konsistensi dan menahan biaya rendah membantu hasil jangka panjang.'},
-    {q:'Dana darurat dulu?',k:['dana darurat','darurat'],a:'Dana darurat adalah cadangan kas untuk kebutuhan mendesak, disimpan di instrumen yang mudah dicairkan. Banyak perencana keuangan menyarankan beberapa bulan pengeluaran sebelum berinvestasi di aset berisiko, sesuaikan dengan kondisimu.'}
-  ],
-  bisnis:[
-    {q:'Cara mulai bisnis',k:['mulai bisnis','memulai usaha','usaha baru','bisnis pemula'],a:'Langkah awal yang umum:\n1. Temukan masalah nyata yang ingin diselesaikan.\n2. Validasi ke calon pelanggan sebelum menghabiskan modal.\n3. Buat versi sederhana (MVP) dan uji pasar.\n4. Hitung modal, biaya tetap, dan harga jual.\n5. Mulai kecil, ukur, lalu kembangkan.'},
-    {q:'Apa itu cash flow?',k:['cash flow','arus kas','cashflow'],a:'Arus kas adalah pergerakan uang masuk dan keluar bisnis. Bisnis yang untung di atas kertas tetap bisa gagal jika kasnya habis.\n• Pantau kas mingguan.\n• Percepat penagihan, atur jadwal pembayaran.\n• Sisihkan cadangan kas untuk beberapa bulan operasional.'},
-    {q:'Apa itu BEP?',k:['bep','break even','titik impas','impas'],a:'Break Even Point (BEP) adalah titik saat total pendapatan sama dengan total biaya, sehingga belum untung dan belum rugi.\nRumus unit: BEP = biaya tetap ÷ (harga jual per unit − biaya variabel per unit).\nBerguna untuk menentukan target penjualan minimum dan harga.'},
-    {q:'Strategi pemasaran awal',k:['pemasaran','marketing','promosi','branding'],a:'Untuk bisnis tahap awal:\n• Tentukan satu segmen pelanggan yang jelas.\n• Fokus pada satu atau dua kanal (mis. media sosial dan rekomendasi).\n• Bangun bukti sosial: testimoni dan studi kasus.\n• Ukur biaya mendapatkan pelanggan dan ulangi yang efektif.'},
-    {q:'Modal atau pinjaman?',k:['modal','pinjaman','utang','pendanaan'],a:'Modal sendiri memberi kendali penuh tetapi pertumbuhan lebih lambat. Pinjaman atau investor mempercepat pertumbuhan, tetapi ada kewajiban bayar atau pembagian kepemilikan.\nPertimbangkan arus kas, kemampuan membayar cicilan, dan tahap bisnis sebelum memilih.'}
-  ]
-};
-const ALL=Object.values(QA).flat();
-const FALLBACK='Saya belum menemukan jawaban untuk kata kunci itu. Coba pilih salah satu pertanyaan cepat di atas, atau gunakan kata seperti: stop loss, DCA, diversifikasi, cash flow, BEP. Untuk pertanyaan khusus, hubungi saya lewat halaman Kontak.';
+/* ===== Tanya Cepat: data dari keyword.js ===== */
+const KW=window.KEYWORD||{};
+const KC=Object.assign({name:'Tanya Cepat',status:'Balasan otomatis',note:'',typingMin:750,typingMax:1200,fallback:'Maaf, belum ada jawaban untuk itu.'},KW.config);
+const NOTE=KC.note,FALLBACK=KC.fallback,TABS=(KW.tabs||[]).filter(t=>t&&t.items&&t.items.length),AUTO=KW.auto||[];
+const RULES=[];
+TABS.forEach(t=>t.items.forEach(i=>RULES.push({k:(i.k||[]).concat([]),q:i.q,a:i.a,note:true})));
+(KW.replies||[]).forEach(r=>RULES.push({k:r.k||[],q:'',a:r.a,note:!!r.note}));
 function answer(text){
-  const t=text.toLowerCase();let best=null,sc=0;
-  ALL.forEach(i=>{let s=0;i.k.forEach(w=>{if(t.includes(w))s+=w.length});if(i.q.toLowerCase()===t)s+=100;if(s>sc){sc=s;best=i}});
-  return best?{text:best.a,note:true}:{text:FALLBACK,note:false};
+  const t=text.toLowerCase().trim();let best=null,sc=0;
+  RULES.forEach(i=>{let s=0;i.k.forEach(w=>{w=String(w).toLowerCase();if(w&&t.includes(w))s+=w.trim().length});if(i.q&&i.q.toLowerCase()===t)s+=100;if(s>sc){sc=s;best=i}});
+  return best?{text:best.a,note:best.note}:{text:FALLBACK,note:false};
 }
 
 /* ===== Data percakapan ===== */
 const CONVS=[
-  {id:0,quick:true,name:'Tanya Cepat',c:'#000',st:'Balasan otomatis · Trading, Investasi, Bisnis',time:'Sekarang',msgs:[
-    ['them','Halo! Pilih pertanyaan cepat di bawah atau ketik kata kunci seputar trading, investasi, dan bisnis.','Sekarang',false]]},
+  {id:0,quick:true,name:KC.name,c:'#000',st:KC.status,time:'Sekarang',msgs:AUTO.filter(a=>!(a.after>0)).map(a=>['them',a.text,'Sekarang',false])},
   {id:1,name:'Tim MANTrading',c:'#b8923c',st:'Online',time:'09:12',msgs:[
     ['them','Selamat pagi! Update terbaru aplikasi sudah siap diuji.','09:10'],
     ['them','Silakan cek fitur kalkulator risiko yang baru.','09:12']]},
@@ -233,11 +227,11 @@ const CONVS=[
 
 const $=id=>document.getElementById(id);
 const app=$('app'),list=$('list'),thread=$('thread'),txt=$('txt'),send=$('send'),quick=$('quick');
-let cur=null,cat='trading',busy=false;
+let cur=null,cat=TABS.length?TABS[0].id:'',busy=false,userSent=false,autoStarted=false;
 const ini=n=>n.split(' ').map(w=>w[0]).slice(0,2).join('').toUpperCase();
 const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const now=()=>new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'}).replace('.',':');
-const body=t=>esc(t).replace(/\n/g,'<br>');
+const body=t=>esc(t).replace(/\[([^\]]+)\]\(((?:https?:\/\/|[\w./#?=&%-]+)[^)\s]*)\)/g,(m,a,u)=>/^(javascript|data):/i.test(u)?a:'<a href="'+u+'" class="lnk"'+(/^https?:/.test(u)?' target="_blank" rel="noopener"':'')+'>'+a+'</a>').replace(/\n/g,'<br>');
 
 function renderList(){
   const q=$('q').value.trim().toLowerCase();
@@ -254,8 +248,9 @@ function renderThread(){
   thread.scrollTop=thread.scrollHeight;
 }
 function renderChips(){
-  $('qTabs').querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.c===cat));
-  $('qChips').innerHTML=QA[cat].map((i,n)=>`<button type="button" class="chip" style="animation-delay:${n*50}ms">${i.q}</button>`).join('');
+  $('qTabs').innerHTML=TABS.map(t=>`<button type="button" data-c="${esc(t.id)}" class="${t.id===cat?'active':''}">${t.icon?`<i class="fa-solid ${esc(t.icon)}"></i>`:''}${esc(t.label||t.id)}</button>`).join('');
+  const cur_=TABS.find(t=>t.id===cat);
+  $('qChips').innerHTML=(cur_?cur_.items:[]).map((i,n)=>`<button type="button" class="chip" style="animation-delay:${n*50}ms">${esc(i.q)}</button>`).join('');
   $('qChips').scrollLeft=0;
 }
 function open(id){
@@ -266,21 +261,29 @@ function open(id){
   $('hName').textContent=cur.name;$('hSt').textContent=cur.st;
   quick.classList.toggle('show',!!cur.quick);
   app.classList.add('open');renderList();renderThread();
+  if(cur.quick)startAuto();
+}
+function botSay(conv,text,note,done){
+  const t=document.createElement('div');t.className='typing';t.innerHTML='<i></i><i></i><i></i>';
+  if(cur===conv){thread.appendChild(t);thread.scrollTop=thread.scrollHeight}
+  setTimeout(()=>{
+    conv.msgs.push(['them',text,now(),note]);conv.time=now();
+    if(cur===conv)renderThread();renderList();if(done)done();
+  },KC.typingMin+Math.random()*Math.max(0,KC.typingMax-KC.typingMin));
 }
 function post(text){
   if(!cur||!text.trim())return;
   const conv=cur;
   conv.msgs.push(['me',text.trim(),now()]);conv.time=now();renderThread();renderList();
-  if(!conv.quick||busy)return;
-  busy=true;
-  const t=document.createElement('div');t.className='typing';t.innerHTML='<i></i><i></i><i></i>';
-  thread.appendChild(t);thread.scrollTop=thread.scrollHeight;
-  setTimeout(()=>{
-    const r=answer(text);
-    conv.msgs.push(['them',r.text,now(),r.note]);conv.time=now();busy=false;
-    if(cur===conv){renderThread()}
-    renderList();
-  },750+Math.random()*450);
+  if(!conv.quick)return;
+  userSent=true;if(busy)return;
+  busy=true;const r=answer(text);botSay(conv,r.text,r.note,()=>{busy=false});
+}
+function startAuto(){
+  if(autoStarted)return;autoStarted=true;const conv=CONVS[0];
+  AUTO.filter(a=>a.after>0).forEach(a=>setTimeout(()=>{
+    if(a.ifNoReply&&userSent)return;botSay(conv,a.text,false);
+  },a.after*1000));
 }
 
 list.addEventListener('click',e=>{const b=e.target.closest('.conv');if(b)open(+b.dataset.id)});

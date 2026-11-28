@@ -31,11 +31,12 @@
   .btn.ghost{background:#fff;border-color:var(--line);color:var(--ink)}
   .btn.ghost:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-3px)}
 
-  /* navbar */
-  nav{position:sticky;top:0;z-index:60;background:#000;color:#fff;border-bottom:1px solid rgba(255,255,255,.08)}
+  /* navbar (sama dengan beranda) */
+  nav{position:fixed;top:0;left:0;right:0;z-index:50;background:#000;color:#fff;border-bottom:1px solid rgba(255,255,255,.08);transition:box-shadow .3s}
+  nav.scrolled{box-shadow:0 12px 30px -14px rgba(0,0,0,.7)}
   .nav-in{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:13px 6vw;max-width:1500px;margin:0 auto}
   .logo{display:flex;align-items:center;gap:12px;color:#fff}
-  .logo-mark{width:38px;height:38px;flex:none;border-radius:10px;display:grid;place-items:center;background:linear-gradient(145deg,#dcb961,#9a7628);color:#000}
+  .logo-mark{width:38px;height:38px;flex:none;border-radius:10px;display:grid;place-items:center;background:linear-gradient(145deg,#dcb961,#9a7628);color:#000;font-size:1rem}
   .logo-text{display:flex;flex-direction:column;font-family:'Playfair Display',serif;font-weight:700;font-size:1.1rem;line-height:1.1}
   .logo-text small{font-family:'Manrope',sans-serif;font-weight:600;font-size:.56rem;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.6);margin-top:4px}
   .nav-links{display:flex;gap:4px;list-style:none;font-size:.9rem;font-weight:500}
@@ -44,16 +45,28 @@
   .nav-links a:hover,.nav-links a.active{color:#fff}
   .nav-links a:hover::after,.nav-links a.active::after{transform:scaleX(1)}
   .nav-right{display:flex;align-items:center;gap:12px}
-  .nav-msg{display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border-radius:99px;background:#fff;color:#000;font-size:.85rem;font-weight:600;transition:transform .25s,background .25s}
-  .nav-msg i{color:var(--gold)}
-  .nav-msg:hover{transform:translateY(-2px);background:#f1e6c8}
+  .nav-cta{display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border:1px solid rgba(255,255,255,.35);border-radius:99px;font-size:.85rem;font-weight:600;color:#fff;transition:all .25s}
+  .nav-cta:hover{background:#fff;color:#000;border-color:#fff}
   .burger{display:none;width:42px;height:42px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;font-size:1.05rem;cursor:pointer}
-  .mobile-menu{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;background:#000;max-height:0;overflow:hidden;transition:max-height .4s ease;box-shadow:0 20px 30px -10px rgba(0,0,0,.5)}
+  .mobile-menu{display:none;flex-direction:column;background:#000;max-height:0;overflow:hidden;transition:max-height .4s ease}
   .mobile-menu a{padding:14px 6vw;color:rgba(255,255,255,.85);border-top:1px solid rgba(255,255,255,.07);font-weight:500}
-  .mobile-menu a:hover,.mobile-menu a.active{color:#fff;background:rgba(255,255,255,.05)}
+  .mobile-menu a:hover{color:#fff;background:rgba(255,255,255,.05)}
   .mobile-menu.open{max-height:520px}
-  @media(max-width:960px){.nav-links,.nav-msg{display:none}.burger{display:block}.mobile-menu{display:flex}}
+  @media(max-width:960px){.nav-links,.nav-cta{display:none}.burger{display:block}.mobile-menu{display:flex}}
   @media(max-width:420px){.logo-text small{display:none}}
+  /* navbar: pesan */
+  .nav-msg{display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border-radius:99px;background:#fff;color:#000;font-size:.85rem;font-weight:600;transition:transform .25s,box-shadow .25s,background .25s}
+  .nav-msg i{color:var(--gold)}
+  .nav-msg:hover{transform:translateY(-2px);background:#f1e6c8;box-shadow:0 10px 22px -10px rgba(184,146,60,.7)}
+  .m-msg{display:flex;align-items:center;gap:10px;padding:14px 6vw;color:#fff;border-top:1px solid rgba(255,255,255,.07);font-weight:500}
+  .m-msg i{color:var(--gold)}
+  .m-msg:hover{background:rgba(255,255,255,.05)}
+  @media(max-width:960px){.nav-msg{display:none}}
+  .nav-cta{cursor:pointer;font-family:inherit}
+  .m-login{display:flex;align-items:center;gap:10px;margin:14px 6vw 18px;padding:13px 20px;border-radius:99px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;font:600 .92rem 'Manrope',sans-serif;cursor:pointer;justify-content:center}
+  .m-login:hover{background:#fff;color:#000}
+  nav{position:sticky}.mobile-menu{position:absolute;left:0;right:0;top:100%}.mobile-menu a.active{color:#fff;background:rgba(255,255,255,.05)}
+
 
   /* views */
   .view{display:none}
@@ -136,21 +149,24 @@
   .related{margin-top:70px}
   .related h2{font-size:1.8rem;margin-bottom:24px}
 
-  /* footer */
-  footer{background:#000;color:#fff;padding:72px 6vw 30px;border-top:1px solid rgba(255,255,255,.08);font-size:.88rem}
-  .f-grid{max-width:1150px;margin:0 auto;display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:44px}
+  /* footer (sama dengan beranda) */
+  footer{background:#000;color:#fff;padding:72px 6vw 30px;text-align:left;border-top:1px solid rgba(255,255,255,.08);font-size:.88rem}
+  .f-grid{max-width:1150px;margin:0 auto;display:grid;grid-template-columns:1.5fr 1fr 1fr 1.1fr;gap:44px}
   .f-brand p{color:rgba(255,255,255,.65);margin:18px 0 22px;max-width:330px}
-  .f-col h6{font-size:.74rem;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:18px;font-weight:700}
+  .f-col h6{font-size:.74rem;letter-spacing:2.5px;text-transform:uppercase;color:#fff;margin-bottom:18px;font-weight:700}
   .f-col ul{list-style:none;display:grid;gap:12px}
-  .f-col ul a{display:inline-block;color:rgba(255,255,255,.65);transition:color .25s,transform .25s}
+  .f-col ul li,.f-col ul a{color:rgba(255,255,255,.65);transition:color .25s,transform .25s}
+  .f-col ul a{display:inline-block}
   .f-col ul a:hover{color:#fff;transform:translateX(4px)}
-  .socials{display:flex;gap:10px;flex-wrap:wrap}
+  .f-col ul i{width:24px;color:var(--gold)}
+  .socials{display:flex;gap:10px}
   .socials a{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.25);display:grid;place-items:center;color:#fff;transition:all .25s}
   .socials a:hover{background:#fff;color:#000;transform:translateY(-3px)}
   .f-bottom{max-width:1150px;margin:54px auto 0;padding-top:24px;border-top:1px solid rgba(255,255,255,.1);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:rgba(255,255,255,.65);font-size:.8rem}
   .disclaimer{max-width:1150px;margin:22px auto 0;font-size:.75rem;line-height:1.7;color:rgba(255,255,255,.5)}
   .disclaimer i{margin-right:6px}
-  @media(max-width:760px){.f-grid{grid-template-columns:1fr 1fr}.f-brand{grid-column:1/-1}}
+  @media(max-width:900px){.f-grid{grid-template-columns:1fr 1fr}}
+  @media(max-width:520px){.f-grid{grid-template-columns:1fr}}
 
   /* toast */
   .toasts{position:fixed;top:82px;right:20px;z-index:500;display:grid;gap:10px;width:min(360px,calc(100vw - 32px));pointer-events:none}
@@ -176,7 +192,8 @@
       <li><a href="index.html#/kontak">Kontak</a></li>
     </ul>
     <div class="nav-right">
-      <a href="pesan.html" class="nav-msg"><i class="fa-regular fa-comments"></i>Pesan</a>
+      <a href="index.html#/login" class="nav-cta"><i class="fa-regular fa-user"></i> Login</a>
+      <a href="pesan.html" class="nav-msg" aria-label="Pesan"><i class="fa-regular fa-comments"></i><span>Pesan</span></a>
       <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
     </div>
   </div>
@@ -186,7 +203,8 @@
     <a href="index.html#/tentang">Tentang Saya</a>
     <a href="blog.html" class="active">Blog</a>
     <a href="index.html#/kontak">Kontak</a>
-    <a href="pesan.html">Pesan</a>
+    <a href="pesan.html" class="m-msg"><i class="fa-regular fa-comments"></i> Pesan</a>
+    <a href="index.html#/login" class="m-login"><i class="fa-regular fa-user"></i> Login / Daftar</a>
   </div>
 </nav>
 
@@ -221,7 +239,7 @@
 
 <footer>
   <div class="f-grid">
-    <div class="f-brand">
+    <div class="f-col f-brand">
       <a href="index.html" class="logo"><span class="logo-mark"><i class="fa-solid fa-chart-line"></i></span><span class="logo-text">Firman Hidayat<small>Trader · Investor · Entrepreneur</small></span></a>
       <p>Trader, investor, dan entrepreneur. Lulusan S1 Manajemen Fakultas Ekonomi dan Bisnis.</p>
       <div class="socials">
@@ -235,20 +253,43 @@
         <a href="https://line.me/" target="_blank" rel="noopener" aria-label="LINE"><i class="fa-brands fa-line"></i></a>
       </div>
     </div>
-    <div class="f-col"><h6>Navigasi</h6><ul>
-      <li><a href="index.html">Beranda</a></li>
-      <li><a href="index.html#/aplikasi">Aplikasi</a></li>
-      <li><a href="index.html#/tentang">Tentang Saya</a></li>
-      <li><a href="blog.html">Blog</a></li>
-      <li><a href="index.html#/kontak">Kontak</a></li>
-    </ul></div>
-    <div class="f-col"><h6>Lainnya</h6><ul>
-      <li><a href="pesan.html">Pesan</a></li>
-      <li><a href="index.html#/tentang/galeri">Galeri</a></li>
-    </ul></div>
+    <div class="f-col">
+      <h6>Navigasi</h6>
+      <ul>
+        <li><a href="index.html">Beranda</a></li>
+        <li><a href="index.html#/aplikasi">Aplikasi</a></li>
+        <li><a href="index.html#/tentang">Tentang Saya</a></li>
+        <li><a href="index.html#/tentang/galeri">Galeri</a></li>
+        <li><a href="index.html#/tentang/peran">Peran</a></li>
+        <li><a href="index.html#/tentang/keahlian">Keahlian</a></li>
+        <li><a href="index.html#/tentang/perjalanan">Perjalanan</a></li>
+        <li><a href="index.html#/tentang/prinsip">Prinsip</a></li>
+        <li><a href="blog.html" class="active">Blog</a></li>
+        <li><a href="index.html#/kontak">Kontak</a></li>
+      </ul>
+    </div>
+    <div class="f-col">
+      <h6>Fokus</h6>
+      <ul>
+        <li><i class="fa-solid fa-chart-line"></i>Trading</li>
+        <li><i class="fa-solid fa-gem"></i>Investasi</li>
+        <li><i class="fa-solid fa-rocket"></i>Entrepreneurship</li>
+        <li><i class="fa-solid fa-mobile-screen-button"></i>MANTrading App</li>
+      </ul>
+    </div>
+    <div class="f-col">
+      <h6>Unduh MANTrading</h6>
+      <ul>
+        <li><a href="#" target="_blank" rel="noopener"><i class="fa-brands fa-apple"></i>App Store</a></li>
+        <li><a href="#" target="_blank" rel="noopener"><i class="fa-brands fa-google-play"></i>Google Play</a></li>
+      </ul>
+    </div>
   </div>
-  <div class="f-bottom"><span>© <span id="yr"></span> Muhamad Firman Hidayat. All rights reserved.</span><span>Trader · Investor · Entrepreneur</span></div>
-  <p class="disclaimer" id="disc"><i class="fa-solid fa-circle-info"></i></p>
+  <div class="f-bottom">
+    <span>© <span id="yr"></span> Muhamad Firman Hidayat. All rights reserved.</span>
+    <span>Trader · Investor · Entrepreneur</span>
+  </div>
+  <p class="disclaimer"><i class="fa-solid fa-circle-info"></i>Disclaimer: Konten ini bersifat informasi pribadi dan bukan merupakan saran investasi atau ajakan membeli/menjual instrumen keuangan apa pun. Trading dan investasi mengandung risiko kerugian.</p>
 </footer>
 <div class="toasts" id="toasts" aria-live="polite"></div>
 
@@ -375,7 +416,6 @@
   /* ---------- misc ---------- */
   $('listNote').innerHTML='<i class="fa-solid fa-circle-info" style="color:#b8923c;margin-right:8px"></i>'+esc(C.disclaimer||'');
   $('listNote').hidden=!C.disclaimer;
-  $('disc').innerHTML+=esc(C.disclaimer||'Trading dan investasi mengandung risiko kerugian.');
   $('yr').textContent=new Date().getFullYear();
   const burger=$('burger'),menu=$('mobileMenu'),bi=burger.querySelector('i');
   function setMenu(o){menu.classList.toggle('open',o);burger.setAttribute('aria-expanded',o);bi.classList.toggle('fa-bars',!o);bi.classList.toggle('fa-xmark',o)}

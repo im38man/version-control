@@ -28,6 +28,45 @@ window.BLOG = {
   posts: [
 
     {
+      id: 'backtest-dasar',
+      date: '2026-11-29',
+      title: 'Backtest: Uji Strategi Sebelum Pakai Uang Sungguhan',
+      category: 'Trading',
+      img: 'https://picsum.photos/seed/blog-backtest/1200/750',
+      excerpt: 'Apa itu backtest, bagaimana cara melakukannya, dan coba langsung di simulator bergaya MT5 dengan zona supply, demand, serta pola RBR, DBD, RBD, DBR.',
+      link: '',
+      button: { label: 'Coba Simulator Backtest', url: 'backtest/trading.html' },
+      text: [
+        '**Backtest** adalah menguji aturan trading pada data masa lalu (atau data simulasi) untuk melihat bagaimana hasilnya jika aturan itu dijalankan secara konsisten. Tujuannya bukan mencari strategi yang selalu menang, tetapi mengetahui **kelebihan, kelemahan, dan risikonya** sebelum memakai uang sungguhan.',
+        '## Langkah backtest',
+        '- Tulis aturan yang jelas: kapan masuk, di mana stop loss, di mana target, dan berapa ukuran posisi',
+        '- Jalankan candle demi candle tanpa melihat ke depan',
+        '- Catat setiap transaksi di jurnal, termasuk spread dan biaya',
+        '- Hitung metrik, lalu bandingkan dengan ekspektasi awal',
+        '## Metrik yang perlu dibaca',
+        '- **Win rate**: persentase transaksi yang untung',
+        '- **Profit factor**: total profit dibagi total kerugian; di atas 1 berarti secara bersih untung',
+        '- **Max drawdown**: penurunan terdalam dari puncak ekuitas, ukuran tekanan mental dan modal',
+        '- **Expectancy**: rata-rata hasil per transaksi; win rate tinggi belum tentu menguntungkan jika kerugian rata-rata lebih besar',
+        '## Jebakan yang sering terjadi',
+        '- **Overfitting**: aturan terlalu disesuaikan dengan data lama sehingga gagal di data baru',
+        '- **Look-ahead bias**: tanpa sadar memakai informasi yang belum ada saat keputusan dibuat',
+        '- Mengabaikan spread, slippage, dan komisi',
+        '- Sampel terlalu sedikit sehingga hasil hanya kebetulan',
+        '## Supply dan demand',
+        '**Demand** adalah area tempat pembeli sebelumnya mendorong harga naik; **supply** adalah area tempat penjual mendorong harga turun. Saat harga kembali ke area itu, harga cenderung **mantul**, tetapi zona juga bisa **tembus**. Karena itu setiap zona perlu stop loss.',
+        '## Struktur Rally, Base, Drop',
+        '- **RBR** (Rally-Base-Rally): lanjutan naik, membentuk zona demand',
+        '- **DBD** (Drop-Base-Drop): lanjutan turun, membentuk zona supply',
+        '- **RBD** (Rally-Base-Drop): pembalikan turun, membentuk zona supply',
+        '- **DBR** (Drop-Base-Rally): pembalikan naik, membentuk zona demand',
+        '## Coba sendiri',
+        'Simulator di bawah menampilkan candlestick yang bervariasi, bisa buy dan sell seperti di MT5, lengkap dengan zona supply/demand serta label pola. Gunakan **seed** yang sama untuk mengulang skenario dan membandingkan keputusan Anda.',
+        '> Catatan: harga di simulator dibuat acak oleh program, bukan pasar nyata. Hasilnya tidak menjamin hasil di pasar sungguhan dan bukan saran investasi.'
+      ]
+    },
+
+    {
       id: 'jurnal-trading',
       date: '2026-11-27',                                   // tanggal terbit
       title: 'Kenapa Jurnal Trading Lebih Penting daripada Strategi',

@@ -1292,6 +1292,8 @@ window.toast=(function(){
     if(lastFocus&&lastFocus.focus)lastFocus.focus();
   }
   document.addEventListener('click',e=>{const t=e.target.closest('[data-auth]');if(t){e.preventDefault();open(t.dataset.auth)}});
+  const chkAuth=()=>{if(/^#\/(login|masuk)$/.test(location.hash)){history.replaceState(null,'',location.pathname+location.search+'#/');open('login')}};
+  chkAuth();addEventListener('hashchange',chkAuth);
   modal.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>view(b.dataset.go)));
   document.getElementById('authX').addEventListener('click',close);
   document.getElementById('aOkBtn').addEventListener('click',close);
