@@ -719,6 +719,11 @@ function exportCsv(){
   const blob=new Blob([rows.map(r=>r.map(q).join(',')).join('\n')],{type:'text/csv'}),a=document.createElement('a');
   a.href=URL.createObjectURL(blob);a.download='riwayat-'+(T.name||'akun').replace(/\W+/g,'-')+'.csv';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);
 }
+function doCsv(){
+  if(!T.history.length){toast('Belum ada riwayat untuk diekspor.','err');return}
+  try{exportCsv();toast('File CSV diunduh.','ok')}catch(e){toast('Ekspor gagal: '+e.message,'err')}
+}
+['bCsv','bCsv2'].forEach(id=>{const b=document.getElementById(id);if(b)b.onclick=doCsv});
 function addJ(kind,text){
   if(T.quiet)return;
   const t=simNow();
@@ -910,13 +915,13 @@ function draw(){
     [['SL',dg&&dg.k==='sl'?dg.price:p.sl,'#c4566a'],['TP',dg&&dg.k==='tp'?dg.price:p.tp,'#2563eb']].forEach(a=>{if(a[1]==null)return;const yy=Y(a[1]);view.ys.push({t:p.ticket,k:a[0].toLowerCase(),y:yy});ctx.strokeStyle=a[2];ctx.lineWidth=view.sel===p.ticket?2:1;ctx.setLineDash([6,4]);ctx.beginPath();ctx.moveTo(0,yy);ctx.lineTo(plotR,yy);ctx.stroke();ctx.setLineDash([]);const dd=p.type==='buy'?a[1]-p.open:p.open-a[1],ex=' ('+pnlTxt(dd,p.lots)+')';tag(8,yy,a[0]+' '+fp(a[1])+ex,'rgba(255,253,249,.96)',a[2])});
   });
   T.pend.forEach(o=>{
-    const dg=view.drag&&view.drag.t===o.ticket?view.drag:null,buy=o.type==='buylimit',c=buy?'#2563eb':'#c4566a';
+    const dg=view.drag&&view.drag.t===o.ticket?view.drag:null,buy=o.type==='buylimit',c='#8b93a1';
     const pr=dg&&dg.k==='open'?dg.price:o.price,off=dg&&dg.k==='open'?dg.price-o.price:0,y=Y(pr),sel=view.sel===o.ticket;
     view.ys.push({t:o.ticket,k:'open',y});
     ctx.strokeStyle=c;ctx.lineWidth=sel?2.2:1.4;ctx.setLineDash([10,5]);ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(plotR,y);ctx.stroke();ctx.setLineDash([]);
     tag(8,y,'#'+o.ticket+' '+(buy?'buy limit ':'sell limit ')+o.lots.toFixed(2),c,'#fff');
     {const t=fp(pr);ctx.font='600 11px JetBrains Mono,monospace';const w=ctx.measureText(t).width+14;tag(plotR-w-10,y,t,c)}
-    [['SL',dg&&dg.k==='sl'?dg.price:(o.sl!=null?o.sl+off:null),'#c4566a'],['TP',dg&&dg.k==='tp'?dg.price:(o.tp!=null?o.tp+off:null),'#2563eb']].forEach(a=>{
+    [['SL',dg&&dg.k==='sl'?dg.price:(o.sl!=null?o.sl+off:null),'#8b93a1'],['TP',dg&&dg.k==='tp'?dg.price:(o.tp!=null?o.tp+off:null),'#8b93a1']].forEach(a=>{
       if(a[1]==null)return;const yy=Y(a[1]);view.ys.push({t:o.ticket,k:a[0].toLowerCase(),y:yy});
       ctx.strokeStyle=a[2];ctx.lineWidth=sel?2:1;ctx.setLineDash([6,4]);ctx.beginPath();ctx.moveTo(0,yy);ctx.lineTo(plotR,yy);ctx.stroke();ctx.setLineDash([]);
       const d=buy?a[1]-pr:pr-a[1];tag(8,yy,a[0]+' '+fp(a[1])+' ('+pnlTxt(d,o.lots)+')','rgba(255,253,249,.96)',a[2]);
